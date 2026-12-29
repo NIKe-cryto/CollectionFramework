@@ -1,52 +1,52 @@
+
 package Comparable;
 
 import java.util.*;
+
+class Product implements Comparable<Product> {
+
+    String productname;
+    int price;
+
+    public Product(String productname, int price) {
+        this.productname = productname;
+        this.price = price;
+    }
+
+    @Override
+    public int compareTo(Product pro) {
+        return Integer.compare(this.price, pro.price);
+    }
+
+    public void display() {
+        IO.println("Product Name: " + productname + ", Price: " + price);
+    }
+}
+
 public class ProductSortingBasedOnPricesUsingComparable {
 
-	public class Main {
-	    public static void main(String[] args) {
-	       int noofproduct=Integer.parseInt(IO.readln());        
-	         
-	         ArrayList<Product> p=new ArrayList<>();
-	         for(int i=0; i<noofproduct; i++)
-	         {
-	            String productname=IO.readln();
-	            int price=Integer.parseInt(IO.readln());
-	         
-	         Product pr=new Product(productname,price);
-	           p.add(pr);
-	            
-	         
+    public static void main(String[] args) {
 
+        int noofproduct = Integer.parseInt(IO.readln().trim());
 
-	Collections.sort(p);
+        ArrayList<Product> p = new ArrayList<>();
 
-	  for(Product pi:p)
-	  {
-	    pi.display();
-	  }
+        for (int i = 0; i < noofproduct; i++) {
 
-	    }
-	}
-	class Product implements Comparable<Product>{
+            String productname = IO.readln();
+            int price = Integer.parseInt(IO.readln().trim());
 
-	    String productname;
-	    int price;
+            Product pr = new Product(productname, price);
 
-	    public Product(String productname,int price)
-	    {
-	        this.productname=productname;
-	        this.price=price;
-	    }
-	    public int compareTo(Product pro)
-	    {
-	        return Integer.compare(this.price,pro.price);
-	    }
+            p.add(pr);
+        }
 
-	public void display()
-	{
-	    IO.println("Product Name: "+productname+", Price: "+price);
-	}
-	}
+        // Sort products based on price
+        Collections.sort(p);
+
+        // Display sorted products
+        for (Product pi : p) {
+            pi.display();
+        }
+    }
 }
-	}
